@@ -98,26 +98,40 @@
   .project-list a.drawing-link img { width: 100%; height: auto; display: block; transition: transform 0.08s ease; }
   .project-list a.drawing-link.pressed img { transform: scale(0.92) translateY(3px); }
 
-  .shop-item { margin-bottom: 70px; }
-  .shop-item h3 { font-weight: normal; margin: 0 0 6px; }
-  .shop-item .price { color: #26ff2e; margin: 0 0 12px; }
-  .shop-item .note { font-style: italic; color: #c9b79c; margin: 0 auto 16px; max-width: 420px; }
-  .shop-photos { display: flex; gap: 10px; justify-content: center; margin-bottom: 18px; }
-  .shop-photos img { flex: 1; min-width: 0; max-width: 340px; aspect-ratio: 3 / 4; object-fit: cover; border-radius: 4px; }
-  .shop-options { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
-  .shop-options a, .shop-options span {
-    min-width: 48px;
-    padding: 8px 14px;
-    border: 2px solid #26ff2e;
-    border-radius: 4px;
-    color: #26ff2e;
-    text-decoration: none;
-    font-size: 1.1em;
+  /* ---------- garment gallery: photos scattered like prints on a table ---------- */
+  .prints-note { color: #c9b79c; margin: -10px auto 30px; max-width: 460px; line-height: 1.5; }
+  .prints-note a { color: #26ff2e; word-break: break-word; }
+  .garment-collage { display: flex; flex-wrap: wrap; justify-content: center; align-items: flex-start; padding: 10px 0 60px; }
+  .garment {
+    width: 180px;                       /* each one gets a random size and spot from the script */
+    max-width: 62vw;                    /* so the big ones still fit on a phone */
+    flex-shrink: 0;
+    padding: 0;
+    background: none;
+    border: 0;
+    cursor: pointer;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.55);
+    transition: scale 0.2s;
   }
-  .shop-options a:hover { background: #26ff2e; color: #2e1c10; }
-  .shop-options span { border-color: #6b5a44; color: #6b5a44; text-decoration: line-through; }
+  .garment img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; display: block; }
+  /* hovering pulls one to the top (scale stacks on the random nudge the script sets) */
+  .garment:hover, .garment:focus-visible { scale: 1.08; position: relative; z-index: 2; outline: none; }
 
-  footer { font-style: italic; font-size: 0.85em; margin-top: 60px; color: #c9b79c; }
+  /* close-up view when a photo is clicked */
+  .closeup { width: min(560px, 92vw); max-height: 94vh; box-sizing: border-box; background: #2e1c10; color: #f3e6d2; border: 2px solid #26ff2e; border-radius: 6px; padding: 18px; font-family: inherit; text-align: center; box-shadow: 0 0 25px #26ff2e; }
+  .closeup::backdrop { background: rgba(20, 12, 6, 0.82); }
+  .closeup-x { position: absolute; top: 6px; right: 8px; width: 44px; height: 44px; background: none; border: 0; color: #f3e6d2; font-size: 1.8em; cursor: pointer; }
+  .closeup-photo { width: 100%; max-height: 70vh; object-fit: contain; display: block; margin: 26px 0 10px; }
+  .closeup-more { display: flex; gap: 8px; justify-content: center; }
+  .closeup-more button { width: 60px; padding: 0; border: 2px solid transparent; border-radius: 4px; background: none; cursor: pointer; }
+  .closeup-more button[aria-pressed="true"] { border-color: #26ff2e; }
+  .closeup-more img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; display: block; }
+
+  .about-text { max-width: 520px; margin: 70px auto 0; line-height: 1.6; }
+
+  /* contact line at the bottom of every page */
+  footer { margin-top: auto; padding: 40px 0 10px; color: #c9b79c; letter-spacing: 1px; }
+  footer a { color: #26ff2e; word-break: break-word; }
 
   /* phones: slimmer side bars and padding so the content gets the room */
   @media (max-width: 600px) {
@@ -128,9 +142,6 @@
     .button-grid a:nth-child(2) { top: -24px; right: -24px; }
     .button-grid a:nth-child(3) { bottom: -24px; left: -24px; }
     .button-grid a:nth-child(4) { bottom: -24px; right: -24px; }
-    .shop-photos { gap: 6px; }
-    .shop-options { gap: 8px; }
-    .shop-options a, .shop-options span { min-width: 40px; padding: 8px 10px; }
   }
 </style>
 </head>
@@ -148,12 +159,13 @@
     <img class="hero" src="images/hero.jpg?v=1" alt="Sapphie the dinosaur puppet held aloft in front of the New York Public Library during Dyke March">
     <div class="button-grid">
       <a href="#sapphie"><img src="images/buttons/saphie.png?v=3" data-normal="images/buttons/saphie.png?v=3" data-pressed="images/buttons/saphie-pressed.png?v=3" alt="Sapphie"></a>
-      <a href="#shop"><img src="images/buttons/tshirt.png?v=3" data-normal="images/buttons/tshirt.png?v=3" data-pressed="images/buttons/tshirt-pressed.png?v=3" alt="Sapphie t-shirt"></a>
+      <a href="#garments"><img src="images/buttons/tshirt.png?v=3" data-normal="images/buttons/tshirt.png?v=3" data-pressed="images/buttons/tshirt-pressed.png?v=3" alt="Sapphie t-shirt"></a>
       <!-- placeholder until there's hand-drawn "previous" art -->
       <a href="#previous" class="text-button">previous<br>works</a>
       <a href="#upcoming"><img src="images/buttons/question-mark.png?v=3" data-normal="images/buttons/question-mark.png?v=3" data-pressed="images/buttons/question-mark-pressed.png?v=3" alt="Upcoming events and projects"></a>
     </div>
   </div>
+  <p class="about-text">Uranium Girls started as a group of peers frustrated by the distance too often felt between one another in higher education and art institutions. Inclusion is the foundation of how we collaborate. We&rsquo;re a volunteer run collective born out of the Cooper Union and rooted in a wider community of artists, activists and neighbors. Everyone has something to offer if they&rsquo;d like.</p>
 </main>
 
 <section id="page-upcoming" class="page" hidden>
@@ -191,16 +203,17 @@
   <div class="photo-list" id="bike-kill-photo-list"></div>
 </section>
 
-<section id="page-shop" class="page" hidden>
+<section id="page-garments" class="page" hidden>
   <a href="#" class="back">&larr; back</a>
-  <h2>Sapphie t-shirt</h2>
-  <div id="shop-list"></div>
-</section>
+  <h2>Sapphie prints</h2>
+  <p class="prints-note">interested in a Sapphie print or garment? contact us at <a href="mailto:girlmail@uraniumgirls.com">girlmail@uraniumgirls.com</a></p>
+  <div class="garment-collage" id="garment-collage"></div>
 
-<section id="page-thanks" class="page" hidden>
-  <a href="#" class="back">&larr; back</a>
-  <h2>thank you!!</h2>
-  <p>Sapphie got your money. check your email for a receipt &mdash; we'll mail your stuff soon.</p>
+  <dialog id="closeup" class="closeup">
+    <button type="button" class="closeup-x" aria-label="close">&times;</button>
+    <img class="closeup-photo" alt="">
+    <div class="closeup-more"></div>
+  </dialog>
 </section>
 
 <section id="page-sapphie" class="page" hidden>
@@ -213,6 +226,8 @@
   <a href="#previous" class="back">&larr; previous works</a>
   <h2>Gone Wild</h2>
 </section>
+
+<footer id="contact">contact us: <a href="mailto:girlmail@uraniumgirls.com">girlmail@uraniumgirls.com</a></footer>
 
 </div>
 
@@ -231,10 +246,10 @@
     '#previous': 'page-previous',
     '#green-oasis': 'page-green-oasis',
     '#bike-kill': 'page-bike-kill',
-    '#shop': 'page-shop',
+    '#garments': 'page-garments',
+    '#shop': 'page-garments', // old link, kept so it still works
     '#sapphie': 'page-sapphie',
-    '#gone-wild': 'page-gone-wild',
-    '#thanks': 'page-thanks'
+    '#gone-wild': 'page-gone-wild'
   };
 
   // always start at the top, even on refresh (browsers otherwise restore the old scroll spot)
@@ -300,82 +315,89 @@
   scrapbook('bike-kill-photo-list', 'bike-kill', ['01', '02', '03', '04', '05', '06'], 'The Uranium Girls Bike Kill bike');
   scrapbook('green-oasis-photo-list', 'green-oasis', [], 'Uranium Girls at Green Oasis Community Garden');
 
-  // --- shop: each option points at its own Stripe Payment Link ---
-  // paste a link in to make that option buyable; leave it '' to show it as sold out
-  const shopItems = [
-    {
-      name: 'Sapphie Shirt',
-      price: '$25',
-      photos: ['shirt-01.jpg', 'shirt-02.jpg', 'shirt-03.jpg'],
-      options: { S: '', M: '', L: '', XL: '' }
-    },
-    {
-      name: 'Sapphie Tote',
-      price: '$20',
-      photos: ['tote.jpg'],
-      options: { buy: '' }
-    },
-    {
-      name: '"Fight For You And Me To Get Home Safe" Print',
-      price: '$20',
-      photos: ['print-home-white.jpg', 'print-home-navy.jpg'],
-      options: { 'pink on white': '', 'pink on navy': '' }
-    },
-    {
-      name: '"I Eat Surveillance Cameras" Print',
-      price: '$20',
-      photos: ['print-cameras.jpg'],
-      options: { buy: '' }
-    }
+  // --- prints + garments gallery ---
+  // to add one: put its photos in images/garments/ (or images/prints/) as name-1.jpg, name-2.jpg, ...
+  // plus a small copy in that folder's thumbs/, then add a line here.
+  // photos = how many photos it has
+  // more garment photos are sitting in images/garments/ (blue-tank, big-mean-tank,
+  // black-button-up, brown-polo, embroidered-tee, mint-pocket-tee, softball-tee, white-cami)
+  // if you want to swap any back in
+  const garments = [
+    { folder: 'prints', id: 'home-safe', name: '"Fight For You And Me To Get Home Safe"', photos: 2 },
+    { folder: 'garments', id: 'blue-polka-dot-sweater', name: 'Blue Polka Dot Sweater', photos: 2 },
+    { folder: 'garments', id: 'mta-tank', name: 'MTA Tank', photos: 1 },
+    { folder: 'garments', id: 'fading-sapphie-tee', name: 'Fading Sapphie Tee', photos: 1 },
+    { folder: 'prints', id: 'surveillance-cameras', name: '"I Eat Surveillance Cameras"', photos: 1 },
+    { folder: 'garments', id: 'pink-tie-dye-v-neck', name: 'Pink Tie-Dye V-Neck', photos: 2 },
+    { folder: 'garments', id: 'periwinkle-sweatshirt', name: 'Periwinkle Sweatshirt', photos: 1 },
+    { folder: 'garments', id: 'orange-tee', name: 'Orange Tee', photos: 2 }
   ];
 
-  const shopList = document.getElementById('shop-list');
-  shopItems.forEach(function (item) {
-    const div = document.createElement('div');
-    div.className = 'shop-item';
+  function photoPath(garment, n, thumb) {
+    return 'images/' + garment.folder + '/' + (thumb ? 'thumbs/' : '') + garment.id + '-' + n + '.jpg?v=1';
+  }
+  const collage = document.getElementById('garment-collage');
+  const closeup = document.getElementById('closeup');
 
-    const photos = document.createElement('div');
-    photos.className = 'shop-photos';
-    item.photos.forEach(function (file) {
-      const img = document.createElement('img');
-      img.src = 'images/shop/' + file + '?v=1';
-      img.alt = item.name;
-      photos.appendChild(img);
-    });
-    div.appendChild(photos);
+  function between(min, max) { return Math.round(min + Math.random() * (max - min)); }
 
-    const h3 = document.createElement('h3');
-    h3.textContent = item.name;
-    div.appendChild(h3);
+  // one print per piece, each a random size, scattered unevenly (all kept level, no tilt).
+  // a new arrangement every time the page loads
+  garments.forEach(function (garment) {
+    const print = document.createElement('button');
+    print.type = 'button';
+    print.className = 'garment';
+    print.style.width = between(95, 260) + 'px';
+    print.style.margin = between(0, 70) + 'px ' + between(6, 40) + 'px ' + between(0, 30) + 'px ' + between(6, 40) + 'px';
+    print.style.translate = between(-20, 20) + 'px ' + between(-15, 25) + 'px';
 
-    const price = document.createElement('p');
-    price.className = 'price';
-    price.textContent = item.price;
-    div.appendChild(price);
+    const img = document.createElement('img');
+    img.src = photoPath(garment, 1, true);
+    img.alt = garment.name;
+    img.loading = 'lazy';
+    print.appendChild(img);
 
-    if (item.note) {
-      const note = document.createElement('p');
-      note.className = 'note';
-      note.textContent = item.note;
-      div.appendChild(note);
+    print.addEventListener('click', function () { openCloseup(garment); });
+    collage.appendChild(print);
+  });
+
+  // clicking a print shows it big, with its other photos underneath
+  function openCloseup(garment) {
+    const photo = closeup.querySelector('.closeup-photo');
+    const more = closeup.querySelector('.closeup-more');
+
+    function showPhoto(n) {
+      photo.src = photoPath(garment, n);
+      photo.alt = garment.name + ', photo ' + n;
+      more.querySelectorAll('button').forEach(function (b) {
+        b.setAttribute('aria-pressed', String(b.dataset.n === String(n)));
+      });
     }
 
-    const options = document.createElement('div');
-    options.className = 'shop-options';
-    Object.keys(item.options).forEach(function (label) {
-      const link = item.options[label];
-      const el = document.createElement(link ? 'a' : 'span');
-      el.textContent = label;
-      if (link) {
-        el.href = link;
-      } else {
-        el.title = 'sold out';
+    more.innerHTML = '';
+    if (garment.photos > 1) {
+      for (let n = 1; n <= garment.photos; n++) {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.dataset.n = String(n);
+        b.setAttribute('aria-label', 'show photo ' + n);
+        const small = document.createElement('img');
+        small.src = photoPath(garment, n);
+        small.alt = '';
+        b.appendChild(small);
+        b.addEventListener('click', function () { showPhoto(n); });
+        more.appendChild(b);
       }
-      options.appendChild(el);
-    });
-    div.appendChild(options);
+    }
+    showPhoto(1);
+    closeup.setAttribute('aria-label', garment.name); // read out by screen readers, not shown
+    closeup.showModal();
+  }
 
-    shopList.appendChild(div);
+  closeup.querySelector('.closeup-x').addEventListener('click', function () { closeup.close(); });
+  // clicking the dark area outside the box closes it too
+  closeup.addEventListener('click', function (e) {
+    if (e.target === closeup) closeup.close();
   });
 
 </script>

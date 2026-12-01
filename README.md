@@ -16,7 +16,7 @@ The website files live in the `public` folder. "Public" is just the folder's nam
 ```
 public/
   index.html      the whole site
-  images/         photos, buttons and shop images
+  images/         photos, buttons and garment images
 .github/workflows/deploy.yml   uploads public/ to Neocities when main changes
 ```
 
@@ -48,7 +48,7 @@ git switch dev
    ```
 4. **Tell the group chat** if it's a big change, so two people aren't editing the same section at once.
 
-Write commit messages that say what changed, like "Add Bike Kill photos to gallery" or "Fix shop link".
+Write commit messages that say what changed, like "Add Bike Kill photos to gallery" or "Fix garments link".
 
 ## Putting changes live (pull requests)
 
