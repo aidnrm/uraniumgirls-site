@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Uranium Girls</title>
-  <link rel="stylesheet" href="css/style.css?v=3">
-  <script src="js/main.js?v=3" defer></script>
+  <link rel="stylesheet" href="css/style.css?v=8">
+  <script src="js/main.js?v=9" defer></script>
 </head>
 <body>
 
@@ -22,20 +22,20 @@
 
       <!-- corner buttons: data-pressed is the drawing shown while a button is held -->
       <nav class="button-grid">
-        <a href="sapphie.html"><img src="images/buttons/saphie.png?v=3" data-pressed="images/buttons/saphie-pressed.png?v=3" alt="Sapphie"></a>
-        <a href="prints.html"><img src="images/buttons/tshirt.png?v=3" data-pressed="images/buttons/tshirt-pressed.png?v=3" alt="Sapphie prints"></a>
-        <a href="previous.html" class="text-button">previous<br>works</a>
+        <a href="sapphie.html"><img src="images/buttons/sapphie.png?v=2" data-pressed="images/buttons/sapphie-pressed.png?v=2" alt="Sapphie"></a>
+        <a href="prints.html"><img src="images/buttons/sapphie-prints.png?v=1" data-pressed="images/buttons/sapphie-prints-pressed.png?v=1" alt="Sapphie prints"></a>
+        <a href="previous.html"><img src="images/buttons/previous-projects.png?v=1" data-pressed="images/buttons/previous-projects-pressed.png?v=1" alt="Previous projects"></a>
         <a href="upcoming.html"><img src="images/buttons/question-mark.png?v=3" data-pressed="images/buttons/question-mark-pressed.png?v=3" alt="Upcoming events and projects"></a>
       </nav>
     </div>
 
-    <button type="button" class="about-button" id="about-button">about us</button>
+    <button type="button" class="drawing-link about-button" id="about-button"><img src="images/buttons/about-us.png?v=2" data-pressed="images/buttons/about-us-pressed.png?v=2" alt="About us"></button>
 
     <!-- about us: opens as a terminal window and types the text out (main.js) -->
-    <dialog id="about-terminal" class="terminal" aria-labelledby="terminal-title">
+    <dialog id="about-terminal" class="dialog terminal" aria-labelledby="terminal-title">
       <div class="terminal-bar">
         <span id="terminal-title">about_us.txt</span>
-        <button type="button" class="terminal-close" aria-label="close">&times;</button>
+        <button type="button" class="dialog-close" aria-label="close">&times;</button>
       </div>
       <div class="terminal-screen">
         <p class="terminal-prompt">girls@uranium:~$ cat about_us.txt</p>
@@ -46,7 +46,9 @@
     </dialog>
   </main>
 
-  <footer>contact us: <a href="mailto:girlmail@uraniumgirls.com">girlmail@uraniumgirls.com</a></footer>
+  <footer>
+    <p class="contact"><img class="contact-label" src="images/buttons/contact.png?v=1" alt="Contact">: <a href="mailto:girlmail@uraniumgirls.com">girlmail@uraniumgirls.com</a></p>
+  </footer>
 
 </div>
 
