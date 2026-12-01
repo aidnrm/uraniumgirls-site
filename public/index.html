@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Uranium Girls</title>
-  <link rel="stylesheet" href="css/style.css?v=2">
-  <script src="js/main.js?v=2" defer></script>
+  <link rel="stylesheet" href="css/style.css?v=3">
+  <script src="js/main.js?v=3" defer></script>
 </head>
 <body>
 
@@ -29,7 +29,21 @@
       </nav>
     </div>
 
-    <p class="about-text">Uranium Girls started as a group of peers frustrated by the distance too often felt between one another in higher education and art institutions. Inclusion is the foundation of how we collaborate. We&rsquo;re a volunteer run collective born out of the Cooper Union and rooted in a wider community of artists, activists and neighbors. Everyone has something to offer if they&rsquo;d like.</p>
+    <button type="button" class="about-button" id="about-button">about us</button>
+
+    <!-- about us: opens as a terminal window and types the text out (main.js) -->
+    <dialog id="about-terminal" class="terminal" aria-labelledby="terminal-title">
+      <div class="terminal-bar">
+        <span id="terminal-title">about_us.txt</span>
+        <button type="button" class="terminal-close" aria-label="close">&times;</button>
+      </div>
+      <div class="terminal-screen">
+        <p class="terminal-prompt">girls@uranium:~$ cat about_us.txt</p>
+        <!-- the real text, read by screen readers and used as the script's source -->
+        <p class="visually-hidden" id="about-text">Uranium Girls started as a group of peers frustrated by the distance too often felt between one another in higher education and art institutions. Inclusion is the foundation of how we collaborate. We&rsquo;re a volunteer run collective born out of the Cooper Union and rooted in a wider community of artists, activists and neighbors. Everyone has something to offer if they&rsquo;d like.</p>
+        <p class="terminal-output" aria-hidden="true"><span class="terminal-typed"></span><span class="terminal-cursor"></span></p>
+      </div>
+    </dialog>
   </main>
 
   <footer>contact us: <a href="mailto:girlmail@uraniumgirls.com">girlmail@uraniumgirls.com</a></footer>

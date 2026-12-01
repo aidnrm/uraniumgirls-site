@@ -187,9 +187,58 @@ function buildPrintsPage() {
 }
 
 
+/* ---------- about us: a terminal window that types the text out ---------- */
+
+const TYPING_SPEED_MS = 22;   // per character
+const PROMPT_PAUSE_MS = 500;  // pause after the prompt line, before typing starts
+
+function setUpAboutTerminal() {
+  const button = document.getElementById('about-button');
+  if (!button) return; // only on the home page
+
+  const terminal = document.getElementById('about-terminal');
+  const typed = terminal.querySelector('.terminal-typed');
+  const fullText = document.getElementById('about-text').textContent;
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let timer = null;
+
+  function stopTyping() {
+    clearTimeout(timer);
+    timer = null;
+  }
+
+  function finishTyping() {
+    stopTyping();
+    typed.textContent = fullText;
+  }
+
+  function typeFrom(index) {
+    typed.textContent = fullText.slice(0, index);
+    if (index >= fullText.length) return finishTyping();
+    timer = setTimeout(function () { typeFrom(index + 1); }, TYPING_SPEED_MS);
+  }
+
+  button.addEventListener('click', function () {
+    stopTyping();
+    typed.textContent = '';
+    terminal.showModal();
+    if (reduceMotion) return finishTyping();
+    timer = setTimeout(function () { typeFrom(1); }, PROMPT_PAUSE_MS);
+  });
+
+  terminal.querySelector('.terminal-screen').addEventListener('click', finishTyping);
+  terminal.querySelector('.terminal-close').addEventListener('click', function () { terminal.close(); });
+  terminal.addEventListener('click', function (event) {
+    if (event.target === terminal) terminal.close(); // click on the dark backdrop
+  });
+  terminal.addEventListener('close', stopTyping);
+}
+
+
 /* ---------- start ---------- */
 
 redirectOldLinks();
 setUpPressableButtons();
 SCRAPBOOKS.forEach(buildScrapbook);
 buildPrintsPage();
+setUpAboutTerminal();
