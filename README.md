@@ -15,8 +15,11 @@ The website files live in the `public` folder. "Public" is just the folder's nam
 
 ```
 public/
-  index.html      the whole site
-  images/         photos, buttons and shop images
+  index.html      the home page
+  prints.html     one file per page (sapphie, prints, previous, bike-kill, ...)
+  css/style.css   how it looks: colours, sizes, layout, shared by every page
+  js/main.js      how it behaves, plus the lists of photos on each gallery page
+  images/         photos, button drawings, prints and garments
 .github/workflows/deploy.yml   uploads public/ to Neocities when main changes
 ```
 
@@ -39,7 +42,7 @@ git switch dev
 ## Making a change
 
 1. **Get the latest work first:** `git switch dev` then `git pull`
-2. **Edit** files in `public/`. Preview by opening `public/index.html` in your browser.
+2. **Edit** files in `public/`. Preview by opening `public/index.html` in your browser. The green side bars and contact line are copied into every page, so change them in each `.html` file.
 3. **Save your work to GitHub:**
    ```
    git add .
@@ -48,7 +51,7 @@ git switch dev
    ```
 4. **Tell the group chat** if it's a big change, so two people aren't editing the same section at once.
 
-Write commit messages that say what changed, like "Add Bike Kill photos to gallery" or "Fix shop link".
+Write commit messages that say what changed, like "Add Bike Kill photos to gallery" or "Fix garments link".
 
 ## Putting changes live (pull requests)
 
