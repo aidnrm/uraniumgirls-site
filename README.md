@@ -15,8 +15,10 @@ The website files live in the `public` folder. "Public" is just the folder's nam
 
 ```
 public/
-  index.html      the whole site
-  images/         photos, buttons and garment images
+  index.html      all the page content (text, links, buttons)
+  css/style.css   how it looks: colours, sizes, layout
+  js/main.js      how it behaves, plus the lists of photos on each gallery page
+  images/         photos, button drawings, prints and garments
 .github/workflows/deploy.yml   uploads public/ to Neocities when main changes
 ```
 
