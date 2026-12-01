@@ -46,38 +46,24 @@ function makeImage(src, alt) {
 }
 
 
-/* ---------- routing: each #hash shows one section, without reloading ---------- */
+/* ---------- old links: the site used to be one page with #hash links ---------- */
 
-const ROUTES = {
-  '#sapphie':     'page-sapphie',
-  '#prints':      'page-prints',
-  '#previous':    'page-previous',
-  '#green-oasis': 'page-green-oasis',
-  '#bike-kill':   'page-bike-kill',
-  '#gone-wild':   'page-gone-wild',
-  '#upcoming':    'page-upcoming',
-
-  // old links, kept so they still work
-  '#garments': 'page-prints',
-  '#shop':     'page-prints',
-  '#events':   'page-upcoming'
+const OLD_LINKS = {
+  '#sapphie':     'sapphie.html',
+  '#prints':      'prints.html',
+  '#garments':    'prints.html',
+  '#shop':        'prints.html',
+  '#previous':    'previous.html',
+  '#green-oasis': 'green-oasis.html',
+  '#bike-kill':   'bike-kill.html',
+  '#gone-wild':   'gone-wild.html',
+  '#upcoming':    'upcoming.html',
+  '#events':      'upcoming.html'
 };
 
-function setUpRouting() {
-  const home = document.getElementById('home');
-  const pages = document.querySelectorAll('.page');
-
-  function showRoute() {
-    const pageId = ROUTES[window.location.hash];
-    home.hidden = Boolean(pageId);
-    pages.forEach(function (page) { page.hidden = page.id !== pageId; });
-    window.scrollTo(0, 0);
-  }
-
-  // always start at the top, even on refresh
-  history.scrollRestoration = 'manual';
-  window.addEventListener('hashchange', showRoute);
-  showRoute();
+function redirectOldLinks() {
+  const newPage = OLD_LINKS[window.location.hash];
+  if (newPage) window.location.replace(newPage);
 }
 
 
@@ -109,8 +95,7 @@ function setUpPressableButtons() {
 
     button.addEventListener('click', function (event) {
       event.preventDefault();
-      const target = button.getAttribute('href');
-      setTimeout(function () { window.location.hash = target; }, PRESS_DELAY_MS);
+      setTimeout(function () { window.location.href = button.href; }, PRESS_DELAY_MS);
     });
   });
 }
@@ -120,6 +105,7 @@ function setUpPressableButtons() {
 
 function buildScrapbook(book) {
   const list = document.getElementById(book.listId);
+  if (!list) return; // that scrapbook isn't on this page
 
   for (let n = 1; n <= book.photos; n++) {
     const number = String(n).padStart(2, '0');
@@ -143,6 +129,7 @@ function printPhoto(print, n, thumb) {
 
 function buildPrintsPage() {
   const collage = document.getElementById('prints-collage');
+  if (!collage) return; // not on the prints page
   const closeup = document.getElementById('closeup');
   const closeupPhoto = closeup.querySelector('.closeup-photo');
   const closeupThumbs = closeup.querySelector('.closeup-thumbs');
@@ -203,7 +190,7 @@ function buildPrintsPage() {
 
 /* ---------- start ---------- */
 
-setUpRouting();
+redirectOldLinks();
 setUpPressableButtons();
 SCRAPBOOKS.forEach(buildScrapbook);
 buildPrintsPage();

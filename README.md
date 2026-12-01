@@ -15,8 +15,9 @@ The website files live in the `public` folder. "Public" is just the folder's nam
 
 ```
 public/
-  index.html      all the page content (text, links, buttons)
-  css/style.css   how it looks: colours, sizes, layout
+  index.html      the home page
+  prints.html     one file per page (sapphie, prints, previous, bike-kill, ...)
+  css/style.css   how it looks: colours, sizes, layout, shared by every page
   js/main.js      how it behaves, plus the lists of photos on each gallery page
   images/         photos, button drawings, prints and garments
 .github/workflows/deploy.yml   uploads public/ to Neocities when main changes
@@ -41,7 +42,7 @@ git switch dev
 ## Making a change
 
 1. **Get the latest work first:** `git switch dev` then `git pull`
-2. **Edit** files in `public/`. Preview by opening `public/index.html` in your browser.
+2. **Edit** files in `public/`. Preview by opening `public/index.html` in your browser. The green side bars and contact line are copied into every page, so change them in each `.html` file.
 3. **Save your work to GitHub:**
    ```
    git add .
