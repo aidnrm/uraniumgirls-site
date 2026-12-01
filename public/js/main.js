@@ -12,14 +12,12 @@
 // Bump to make browsers fetch fresh copies after replacing a photo.
 const PHOTO_VERSION = 1;
 
-// Sapphie page: photos stacked like a scrapbook.
-// Files: images/gallery/01.jpg, 02.jpg, ...
-const SAPPHIE_PHOTOS = { folder: 'gallery', count: 8, alt: 'Sapphie the dinosaur puppet' };
-
-// Project pages: scattered collages. The page's collage element is <id>-collage.
+// Sapphie and project pages: scattered collages. The page's collage element is <id>-collage.
 // Files: images/<id>/01.jpg, 02.jpg, ... with smaller copies in images/<id>/thumbs/.
 // credits: photo number -> photographer's Instagram handle, shown as "photo: @name".
+// shuffle: show the photos in a new random order on every visit.
 const PROJECTS = [
+  { id: 'sapphie',    title: 'Sapphie at Dyke March 2026', count: 97, shuffle: true },
   { id: 'blood-meal', title: 'Blood Meal', count: 13 },
   { id: 'gone-wild',  title: 'Gone Wild',  count: 16 },
   {
@@ -67,6 +65,16 @@ const PROMPT_PAUSE_MS = 500; // about us: pause after the prompt line, before ty
 
 function randomBetween(min, max) {
   return Math.round(min + Math.random() * (max - min));
+}
+
+// Returns a copy of the list in random order (Fisher-Yates shuffle).
+function shuffled(list) {
+  const copy = list.slice();
+  for (let i = copy.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [copy[i], copy[j]] = [copy[j], copy[i]];
+  }
+  return copy;
 }
 
 // Creates an element with an optional class and properties, e.g. make('img', 'hero', { src: 'a.jpg' }).
@@ -140,27 +148,6 @@ function setUpPressableButtons() {
 
 
 /* ==========================================================================
-   Sapphie page: photos stacked and loosely scattered like a scrapbook
-   ========================================================================== */
-
-function buildScrapbook() {
-  const list = document.getElementById('sapphie-photos');
-  if (!list) return;
-
-  for (let n = 1; n <= SAPPHIE_PHOTOS.count; n++) {
-    const img = make('img', '', {
-      src: imagePath(SAPPHIE_PHOTOS.folder, numberedFile(n)),
-      alt: SAPPHIE_PHOTOS.alt
-    });
-    img.style.width = randomBetween(78, 94) + '%';
-    img.style.marginTop = randomBetween(20, 60) + 'px';
-    img.style.translate = randomBetween(-15, 15) + 'px 0';
-    list.appendChild(img);
-  }
-}
-
-
-/* ==========================================================================
    Collages: level tiles at random sizes and spots, click one for a close-up
    ========================================================================== */
 
@@ -196,7 +183,10 @@ function findCollage() {
   for (const project of PROJECTS) {
     const element = document.getElementById(project.id + '-collage');
     // keepShape: show whole photos, so signs and flyers aren't cropped
-    if (element) return { element: element, items: projectItems(project), keepShape: true };
+    if (element) {
+      const items = projectItems(project);
+      return { element: element, items: project.shuffle ? shuffled(items) : items, keepShape: true };
+    }
   }
   return null;
 }
@@ -331,6 +321,5 @@ function setUpAboutTerminal() {
 
 redirectOldLinks();
 setUpPressableButtons();
-buildScrapbook();
 buildCollage();
 setUpAboutTerminal();
