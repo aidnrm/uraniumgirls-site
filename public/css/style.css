@@ -7,6 +7,7 @@
   --green: #26ff2e;
   --cream: #f3e6d2;
   --tan: #c9b79c;
+  --terminal-black: #0b0703;
 
   --side-bar-width: 45px;
   --corner-button-size: 120px;
@@ -63,8 +64,11 @@ h1 { font-weight: normal; letter-spacing: 1px; margin: 0 0 40px; }
 .back { display: inline-block; margin-bottom: 30px; color: var(--cream); }
 
 /* contact line at the bottom of every page */
-footer { margin-top: auto; padding: 40px 0 10px; color: var(--tan); letter-spacing: 1px; }
-footer a { color: var(--green); word-break: break-word; }
+footer { margin-top: auto; padding: 40px 0 10px; }
+.contact { margin: 0; color: var(--cream); font-size: 1.2em; }
+.contact-label { height: 1.3em; vertical-align: -0.2em; }
+.contact a,
+.prints-note a { color: var(--green); word-break: break-word; }
 
 
 /* ---------- home ---------- */
@@ -89,20 +93,12 @@ main.home {
 }
 
 .about-button {
-  margin-top: 70px;
-  padding: 10px 22px;
-  border: 2px solid var(--cream);
-  border-radius: 4px;
+  width: 190px;
+  margin-top: 60px;
+  padding: 0;
+  border: 0;
   background: none;
-  color: var(--cream);
-  font: inherit;
-  letter-spacing: 2px;
-  cursor: pointer;
-  transition: transform var(--press-speed);
 }
-.about-button:hover,
-.about-button:focus-visible { border-color: var(--green); color: var(--green); outline: none; }
-.about-button:active { transform: var(--press); }
 
 /* four drawn buttons hanging off the corners of the hero photo */
 .button-grid { position: absolute; inset: 0; pointer-events: none; }
@@ -117,21 +113,8 @@ main.home {
 .button-grid a:nth-child(3) { bottom: var(--corner-button-offset); left: var(--corner-button-offset); }
 .button-grid a:nth-child(4) { bottom: var(--corner-button-offset); right: var(--corner-button-offset); }
 
-/* placeholder until there's a drawing for "previous works" */
-.button-grid a.text-button {
-  padding: 72px 0 0 6px;
-  box-sizing: border-box;
-  color: var(--cream);
-  font-size: 0.95em;
-  letter-spacing: 2px;
-  line-height: 1.3;
-  text-align: left;
-  text-decoration: none;
-}
-.button-grid a.text-button.pressed { color: var(--green); }
 
-
-/* ---------- press feel for drawn buttons (class added by main.js) ---------- */
+/* ---------- drawn buttons: shrink while held (.pressed added by main.js) ---------- */
 
 .button-grid img,
 .drawing-link img {
@@ -139,43 +122,40 @@ main.home {
   width: 100%;
   height: auto;
   cursor: pointer;
+  transition: transform var(--press-speed);
 }
-.button-grid img,
-.drawing-link img,
-.text-button { transition: transform var(--press-speed); }
-
-.pressed img,
-.text-button.pressed { transform: var(--press); }
+.pressed img { transform: var(--press); }
 
 
-/* ---------- previous works ---------- */
+/* ---------- previous projects ---------- */
 
 .none-yet { font-style: italic; color: var(--tan); }
 
-.project-list { list-style: none; margin: 0; padding: 0; }
-.project-list li { margin-bottom: 20px; }
-.project-list a { color: var(--green); font-size: 1.4em; }
-.project-list a.drawing-link { display: inline-block; width: 160px; }
+.project-list {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: flex-end;
+  gap: 40px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.project-list .drawing-link { display: block; }
+.project-list .drawing-link img { width: auto; height: 220px; }
 
-/* used by markup that is currently commented out in index.html */
-.project-meta { font-style: italic; color: var(--tan); margin: -10px 0 20px; }
-.lead-photo { margin: 0 0 20px; }
-.lead-photo img { display: block; width: 100%; border-radius: 4px; }
-.lead-photo figcaption { margin-top: 8px; font-size: 0.85em; font-style: italic; color: var(--tan); text-align: right; }
 
-
-/* ---------- scrapbook photo lists (sizes and offsets set by main.js) ---------- */
+/* ---------- Sapphie scrapbook (sizes and offsets set by main.js) ---------- */
 
 .photo-list { display: flex; flex-direction: column; align-items: center; padding-bottom: 30px; }
 .photo-list img { display: block; border-radius: 4px; }
 
 
-/* ---------- Sapphie prints (sizes and positions set by main.js) ---------- */
+/* ---------- collages: prints and project pages (sizes and positions set by main.js) ---------- */
 
 .prints-note { max-width: 460px; margin: -10px auto 30px; color: var(--tan); line-height: 1.5; }
-.prints-note a { color: var(--green); word-break: break-word; }
 
-.prints-collage {
+.collage {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
@@ -183,7 +163,7 @@ main.home {
   padding: 10px 0 60px;
 }
 
-.print-tile {
+.collage-tile {
   flex-shrink: 0;
   max-width: 62vw; /* keeps the biggest tiles on screen on a phone */
   padding: 0;
@@ -193,40 +173,48 @@ main.home {
   cursor: pointer;
   transition: scale 0.2s;
 }
-.print-tile img { display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; }
-.print-tile:hover,
-.print-tile:focus-visible { position: relative; z-index: 2; scale: 1.08; outline: none; }
+.collage-tile img { display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; }
+.collage-tile.keep-shape img { aspect-ratio: auto; }
+.collage-tile:hover,
+.collage-tile:focus-visible { position: relative; z-index: 2; scale: 1.08; outline: none; }
 
-/* close-up shown when a tile is clicked */
+
+/* ---------- pop-up windows: photo close-up and about us terminal ---------- */
+
+.dialog {
+  border: 2px solid var(--green);
+  border-radius: 6px;
+  box-shadow: 0 0 25px var(--green);
+}
+.dialog::backdrop { background: rgba(20, 12, 6, 0.85); }
+
+.dialog-close {
+  width: 44px;
+  height: 44px;
+  border: 0;
+  background: none;
+  color: inherit;
+  font-size: 1.8em;
+  cursor: pointer;
+}
+
+/* close-up shown when a collage tile is clicked (built by main.js) */
 .closeup {
   width: min(560px, 92vw);
   max-height: 94vh;
   padding: 18px;
   box-sizing: border-box;
-  border: 2px solid var(--green);
-  border-radius: 6px;
   background: var(--brown);
-  box-shadow: 0 0 25px var(--green);
   color: var(--cream);
-  font-family: inherit;
+  font-family: "Jokerman", "Papyrus", fantasy;
   text-align: center;
 }
-.closeup::backdrop { background: rgba(20, 12, 6, 0.82); }
-
-.closeup-close {
-  position: absolute;
-  top: 6px;
-  right: 8px;
-  width: 44px;
-  height: 44px;
-  border: 0;
-  background: none;
-  color: var(--cream);
-  font-size: 1.8em;
-  cursor: pointer;
-}
+.closeup .dialog-close { position: absolute; top: 6px; right: 8px; }
 
 .closeup-photo { display: block; width: 100%; max-height: 70vh; margin: 26px 0 10px; object-fit: contain; }
+
+.closeup-credit { margin: 0 0 12px; color: var(--tan); font-size: 0.9em; }
+.closeup-credit a { color: var(--green); }
 
 .closeup-thumbs { display: flex; justify-content: center; gap: 8px; }
 .closeup-thumbs button {
@@ -241,20 +229,15 @@ main.home {
 .closeup-thumbs img { display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; }
 
 
-/* ---------- about us terminal (typing done by main.js) ---------- */
-
+/* about us terminal (typing done by main.js) */
 .terminal {
   width: min(620px, 92vw);
   padding: 0;
-  border: 2px solid var(--green);
-  border-radius: 6px;
-  background: #0b0703;
-  box-shadow: 0 0 30px var(--green);
+  background: var(--terminal-black);
   color: var(--green);
   font-family: "Courier New", Courier, monospace;
   text-align: left;
 }
-.terminal::backdrop { background: rgba(20, 12, 6, 0.85); }
 
 .terminal-bar {
   display: flex;
@@ -262,21 +245,13 @@ main.home {
   align-items: center;
   padding: 4px 4px 4px 14px;
   background: var(--green);
-  color: #0b0703;
+  color: var(--terminal-black);
   font-weight: bold;
   letter-spacing: 1px;
 }
-.terminal-close {
-  width: 36px;
-  height: 36px;
-  border: 0;
-  background: none;
-  color: inherit;
-  font-size: 1.6em;
-  cursor: pointer;
-}
-.terminal-close:focus { outline: none; }
-.terminal-close:focus-visible { outline: 2px solid #0b0703; outline-offset: -4px; }
+.terminal .dialog-close { width: 36px; height: 36px; font-size: 1.6em; }
+.terminal .dialog-close:focus { outline: none; }
+.terminal .dialog-close:focus-visible { outline: 2px solid var(--terminal-black); outline-offset: -4px; }
 
 /* faint scanlines, like an old monitor */
 .terminal-screen {
