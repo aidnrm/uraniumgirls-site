@@ -52,7 +52,6 @@ const OLD_LINKS = {
   '#sapphie':     'sapphie.html',
   '#prints':      'prints.html',
   '#garments':    'prints.html',
-  '#shop':        'prints.html',
   '#previous':    'previous.html',
   '#green-oasis': 'green-oasis.html',
   '#bike-kill':   'bike-kill.html',
