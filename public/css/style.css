@@ -13,6 +13,10 @@
   --corner-button-size: 120px;
   --corner-button-offset: -34px;
 
+  --clay-light: #f6c9a8;
+  --clay: #e39a73;
+  --clay-dark: #8f4a2c;
+
   --press: scale(0.92) translateY(3px);
   --press-speed: 0.08s ease;
 }
@@ -112,6 +116,42 @@ main.home {
 .button-grid a:nth-child(2) { top: var(--corner-button-offset);    right: var(--corner-button-offset); }
 .button-grid a:nth-child(3) { bottom: var(--corner-button-offset); left: var(--corner-button-offset); }
 .button-grid a:nth-child(4) { bottom: var(--corner-button-offset); right: var(--corner-button-offset); }
+
+
+/* clay header: the text stacked in thin layers for depth, slowly spinning (layers built by main.js) */
+.clay-title {
+  perspective: 900px;
+  filter: url(#clay-lumps) drop-shadow(0 10px 8px rgba(0, 0, 0, 0.45));
+}
+.clay-spin {
+  position: relative;
+  display: inline-block;
+  transform-style: preserve-3d;
+  animation: clay-spin 12s linear infinite;
+}
+.clay-layer {
+  position: absolute;
+  inset: 0;
+  color: var(--clay-dark);
+  transform: translateZ(calc(var(--depth) * -1px));
+}
+/* the front face: soft highlight from the top left, like matte clay under a lamp */
+.clay-layer.front {
+  position: relative;
+  color: transparent;
+  background: radial-gradient(ellipse at 30% 20%, var(--clay-light), var(--clay) 55%, #c97a55);
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+.clay-filter { position: absolute; width: 0; height: 0; }
+
+@keyframes clay-spin {
+  from { transform: rotateY(0deg); }
+  to   { transform: rotateY(360deg); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .clay-spin { animation: none; transform: rotateY(-18deg); }
+}
 
 
 /* ---------- drawn buttons: shrink while held (.pressed added by main.js) ---------- */

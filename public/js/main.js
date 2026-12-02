@@ -54,6 +54,7 @@ const OLD_LINKS = {
   '#events':      'upcoming.html'
 };
 
+const CLAY_LAYERS = 14;      // header depth: how many stacked copies of the text
 const PRESS_DELAY_MS = 130;  // lets a button's press animation show before the page changes
 const TYPING_SPEED_MS = 7;   // about us: time per typed character
 const PROMPT_PAUSE_MS = 500; // about us: pause after the prompt line, before typing starts
@@ -272,6 +273,30 @@ function buildCollage() {
 
 
 /* ==========================================================================
+   Clay header: stack copies of the title, each a little further back, so it has depth
+   ========================================================================== */
+
+function buildClayTitle() {
+  const title = document.querySelector('.clay-title');
+  if (!title) return;
+
+  const text = title.textContent;
+  const spin = make('span', 'clay-spin');
+  spin.setAttribute('aria-hidden', 'true'); // screen readers get the aria-label instead
+
+  // back layers first, front face last so it sits on top
+  for (let depth = CLAY_LAYERS; depth >= 0; depth--) {
+    const layer = make('span', 'clay-layer' + (depth === 0 ? ' front' : ''), { textContent: text });
+    layer.style.setProperty('--depth', depth);
+    spin.appendChild(layer);
+  }
+
+  title.setAttribute('aria-label', text);
+  title.replaceChildren(spin);
+}
+
+
+/* ==========================================================================
    About us: a terminal window that types the text out
    ========================================================================== */
 
@@ -323,3 +348,4 @@ redirectOldLinks();
 setUpPressableButtons();
 buildCollage();
 setUpAboutTerminal();
+buildClayTitle();
