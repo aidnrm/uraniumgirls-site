@@ -154,7 +154,7 @@ main.home {
 }
 
 
-/* ---------- drawn buttons: shrink while held (.pressed added by main.js) ---------- */
+/* ---------- drawn buttons: come alive on hover, shrink while held (.pressed added by main.js) ---------- */
 
 .button-grid img,
 .drawing-link img {
@@ -162,9 +162,37 @@ main.home {
   width: 100%;
   height: auto;
   cursor: pointer;
-  transition: transform var(--press-speed);
+  transition: transform var(--press-speed), scale 0.25s ease, filter 0.25s ease;
 }
 .pressed img { transform: var(--press); }
+
+/* hover: grow a little, glow green and wiggle like a drawing that won't sit still.
+   Uses scale/rotate (not transform), so it stacks with the press effect above. */
+@media (hover: hover) {
+  .button-grid a:hover img,
+  .drawing-link:hover img {
+    scale: 1.08;
+    filter: drop-shadow(0 0 6px rgba(38, 255, 46, 0.7));
+    animation: wiggle 0.6s ease-in-out infinite alternate;
+  }
+}
+/* keyboard users get the same lift and glow */
+.button-grid a:focus-visible img,
+.drawing-link:focus-visible img {
+  scale: 1.08;
+  filter: drop-shadow(0 0 6px rgba(38, 255, 46, 0.7));
+}
+.button-grid a:focus-visible,
+.drawing-link:focus-visible { outline: none; }
+
+@keyframes wiggle {
+  from { rotate: -3deg; }
+  to   { rotate: 3deg; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .button-grid img,
+  .drawing-link img { animation: none !important; }
+}
 
 
 /* ---------- previous projects ---------- */
