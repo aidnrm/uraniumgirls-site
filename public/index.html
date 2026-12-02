@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Uranium Girls</title>
-  <link rel="stylesheet" href="css/style.css?v=9">
-  <script src="js/main.js?v=11" defer></script>
+  <link rel="stylesheet" href="css/style.css?v=10">
+  <script src="js/main.js?v=12" defer></script>
 </head>
 <body>
 
@@ -15,7 +15,14 @@
 <div class="page-wrap">
 
   <main class="home">
-    <h1>URANIUM GIRLS</h1>
+    <!-- the clay effect is built by main.js; without it this stays plain text -->
+    <h1 class="clay-title">URANIUM GIRLS</h1>
+    <svg class="clay-filter" aria-hidden="true">
+      <filter id="clay-lumps">
+        <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="7" result="noise" />
+        <feDisplacementMap in="SourceGraphic" in2="noise" scale="4" xChannelSelector="R" yChannelSelector="G" />
+      </filter>
+    </svg>
 
     <div class="hero-frame">
       <img class="hero" src="images/hero.jpg?v=1" alt="Sapphie the dinosaur puppet held aloft in front of the New York Public Library during Dyke March">
