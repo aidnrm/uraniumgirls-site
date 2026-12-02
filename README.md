@@ -16,6 +16,7 @@ The website files live in the `public` folder. "Public" is just the folder's nam
 ```
 public/
   index.html      the home page
+  favicon.ico, favicon-32.png, apple-touch-icon.png   the browser tab and phone home-screen icon (Sapphie's head)
   prints.html     one file per page (sapphie, prints, previous, bike-kill, ...)
   css/style.css   how it looks: colours, sizes, layout, shared by every page
   js/main.js      how it behaves, plus the lists of photos on each gallery page
