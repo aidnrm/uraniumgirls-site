@@ -19,7 +19,6 @@
 
   --pink: #ff2bd6;
   --cyan: #00e5ff;
-  --rgb-split: drop-shadow(-2px 0 rgba(255, 43, 214, 0.8)) drop-shadow(2px 0 rgba(0, 229, 255, 0.8));
 
   --press: scale(0.92) translateY(3px);
   --press-speed: 0.08s ease;
@@ -159,7 +158,7 @@ main.home {
 }
 
 
-/* ---------- drawn buttons: come alive on hover, shrink while held (.pressed added by main.js) ---------- */
+/* ---------- drawn buttons: each has its own glitch on hover, shrink while held (.pressed added by main.js) ---------- */
 
 .button-grid img,
 .drawing-link img {
@@ -171,17 +170,17 @@ main.home {
 }
 .pressed img { transform: var(--press); }
 
-/* hover: grow a little, glow green with a pink/blue split and twitch like a drawing that won't sit still.
-   Uses scale/rotate (not transform), so it stacks with the press effect above. */
+/* Hover: grow a little, glow green and play the button's own glitch (set by its fx- class below).
+   The glitches only use scale/rotate/translate (not transform), so they stack with the press effect. */
 @media (hover: hover) {
   .button-grid a:hover img,
   .drawing-link:hover img {
     scale: 1.08;
-    filter: var(--rgb-split) drop-shadow(0 0 6px rgba(38, 255, 46, 0.7));
-    animation: wiggle 0.45s steps(3) infinite alternate;
+    filter: drop-shadow(0 0 6px rgba(38, 255, 46, 0.7));
+    animation: var(--fx) var(--fx-length) steps(1) infinite;
   }
 }
-/* keyboard users get the same lift and glow */
+/* keyboard users get the lift and glow, without the motion */
 .button-grid a:focus-visible img,
 .drawing-link:focus-visible img {
   scale: 1.08;
@@ -190,10 +189,78 @@ main.home {
 .button-grid a:focus-visible,
 .drawing-link:focus-visible { outline: none; }
 
-@keyframes wiggle {
-  from { rotate: -3deg; }
-  to   { rotate: 3deg; }
+/* Each button's glitch: the animation's name and how long one round takes.
+   steps(1) on the hover rule makes every animation jump between frames, like stop motion. */
+.fx-stomp     { --fx: stomp;     --fx-length: 0.7s; }  /* Sapphie: stomps along like a dinosaur */
+.fx-misprint  { --fx: misprint;  --fx-length: 0.5s; }  /* prints: pink and blue layers out of line, like a bad print run */
+.fx-rewind    { --fx: rewind;    --fx-length: 0.6s; }  /* previous projects: torn slices, like rewinding a tape */
+.fx-neon      { --fx: neon;      --fx-length: 1.2s; }  /* upcoming: a dying neon sign */
+.fx-clatter   { --fx: clatter;   --fx-length: 0.5s; }  /* about us: rattles like keys being hammered */
+.fx-heartbeat { --fx: heartbeat; --fx-length: 0.9s; }  /* Blood Meal: a red double thump */
+.fx-gravel    { --fx: gravel;    --fx-length: 0.3s; }  /* Bike Kill: shakes like riding over gravel */
+.fx-wild      { --fx: wild;      --fx-length: 0.7s; }  /* Gone Wild: flails, flips colours */
+
+@keyframes stomp {
+  0%       { translate: 0 0;      rotate: 0deg; }
+  15%      { translate: 4px -7px; rotate: -5deg; }
+  30%      { translate: 7px 0;    rotate: 0deg; scale: 1.13 0.94; }
+  45%      { translate: 7px 0;    scale: 1.08; }
+  60%      { translate: 2px -7px; rotate: 5deg; }
+  75%      { translate: 0 0;      rotate: 0deg; scale: 1.13 0.94; }
+  90%, 100% { translate: 0 0;     scale: 1.08; }
 }
+@keyframes misprint {
+  0%   { translate: 0 0;     filter: drop-shadow(-4px 1px var(--pink)) drop-shadow(4px -1px var(--cyan)); }
+  25%  { translate: 1px 0;   filter: drop-shadow(3px 2px var(--pink)) drop-shadow(-2px -2px var(--cyan)); }
+  50%  { translate: -1px 1px; filter: drop-shadow(-1px -3px var(--pink)) drop-shadow(5px 1px var(--cyan)); }
+  75%  { translate: 0 0;     filter: drop-shadow(5px 0 var(--pink)) drop-shadow(-4px 2px var(--cyan)); }
+}
+@keyframes rewind {
+  0%        { translate: -9px 0;  clip-path: inset(0 0 55% 0); }
+  15%       { translate: 7px 0;   clip-path: inset(45% 0 0 0); }
+  30%       { translate: 0 0;     clip-path: none; opacity: 0.7; }
+  45%       { translate: -12px 0; clip-path: inset(20% 0 40% 0); opacity: 1; }
+  60%, 100% { translate: 0 0;     clip-path: none; }
+}
+@keyframes neon {
+  0%, 20%, 78%, 100% { opacity: 1;   filter: drop-shadow(0 0 9px var(--green)) drop-shadow(0 0 3px var(--green)); }
+  8%                 { opacity: 0.2; filter: none; }
+  12%                { opacity: 1;   filter: drop-shadow(0 0 9px var(--green)); }
+  16%                { opacity: 0.3; filter: none; }
+  70%                { opacity: 0;   filter: none; }
+}
+@keyframes clatter {
+  0%   { translate: 0 1px; }
+  12%  { translate: 1px -2px; }
+  25%  { translate: -1px 1px; }
+  37%  { translate: 0 -1px; filter: invert(1) drop-shadow(0 0 6px var(--green)); }
+  50%  { translate: 1px 2px; filter: drop-shadow(0 0 6px rgba(38, 255, 46, 0.7)); }
+  62%  { translate: -2px -1px; }
+  75%  { translate: 1px 0; }
+  87%  { translate: 0 -2px; }
+}
+@keyframes heartbeat {
+  0%, 45%, 100% { scale: 1.08; filter: drop-shadow(0 0 6px rgba(255, 30, 30, 0.6)); }
+  10%           { scale: 1.2;  filter: drop-shadow(-3px 0 #ff1e1e) drop-shadow(0 0 12px #ff1e1e); }
+  20%           { scale: 1.1; }
+  30%           { scale: 1.16; filter: drop-shadow(3px 0 #ff1e1e) drop-shadow(0 0 10px #ff1e1e); }
+}
+@keyframes gravel {
+  0%   { translate: 0 0;      rotate: 0deg;    filter: drop-shadow(-7px 0 rgba(243, 230, 210, 0.35)); }
+  20%  { translate: 2px -2px; rotate: 1.5deg; }
+  40%  { translate: -2px 1px; rotate: -1deg; }
+  60%  { translate: 1px 2px;  rotate: 0.5deg;  filter: drop-shadow(-10px 0 rgba(243, 230, 210, 0.25)); }
+  80%  { translate: -1px -1px; rotate: -1.5deg; }
+}
+@keyframes wild {
+  0%   { rotate: -10deg; scale: 1.15; translate: 0 0; }
+  20%  { rotate: 14deg;  scale: 0.95; filter: invert(1); }
+  40%  { rotate: -4deg;  scale: 1.25; translate: 6px -4px; filter: none; }
+  60%  { rotate: 8deg;   scale: 1;    translate: -5px 3px; filter: drop-shadow(-3px 0 var(--pink)) drop-shadow(3px 0 var(--cyan)); }
+  80%  { rotate: -14deg; scale: 1.18; translate: 0 0; filter: none; }
+  100% { rotate: 0deg;   scale: 1.08; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .button-grid img,
   .drawing-link img { animation: none !important; }
@@ -388,11 +455,14 @@ body::after {
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.5 0 0 0 0 0.4 0 0 0 0 0.3 0 0 0 0.18 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
 }
 
-/* a glitch: jumps sideways, tears into slices and splits pink and blue (.glitch added by main.js) */
+/* random glitches (.glitch added by main.js): buttons play one round of their own glitch;
+   photos and the contact line jump sideways, tear into slices and split pink and blue */
+.collage-tile,
+.contact { --fx: glitch; --fx-length: 0.35s; }
 .button-grid a.glitch img,
 .drawing-link.glitch img,
 .collage-tile.glitch img,
-.contact.glitch img { animation: glitch 0.35s steps(1); }
+.contact.glitch img { animation: var(--fx) var(--fx-length) steps(1); }
 @keyframes glitch {
   0%   { translate: -5px 1px; clip-path: inset(12% 0 50% 0); filter: drop-shadow(-3px 0 var(--pink)) drop-shadow(3px 0 var(--cyan)); }
   20%  { translate: 6px -2px; clip-path: inset(58% 0 4% 0); }
