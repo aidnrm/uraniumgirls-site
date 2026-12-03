@@ -57,6 +57,7 @@ const OLD_LINKS = {
 const CLAY_LAYERS = 14;      // header depth: how many stacked copies of the text
 const PRESS_DELAY_MS = 130;  // lets a button's press animation show before the page changes
 const TYPING_SPEED_MS = 7;   // about us: time per typed character
+const TYPING_SPEED_PHONE_MS = 2.5; // about us on phones (600px wide or less): faster
 const PROMPT_PAUSE_MS = 500; // about us: pause after the prompt line, before typing starts
 const GLITCH_GAP_MS = [3000, 8000]; // glitches: random wait between them, in this range
 const GLITCH_LENGTH_MS = 1300;      // glitches: a little longer than the longest one in style.css
@@ -324,31 +325,48 @@ function setUpAboutTerminal() {
 
   const terminal = document.getElementById('about-terminal');
   const typed = terminal.querySelector('.terminal-typed');
+  const untyped = terminal.querySelector('.terminal-untyped');
   const fullText = document.getElementById('about-text').textContent;
-  let timer = null;
+  const isPhone = window.matchMedia('(max-width: 600px)');
+  let pause = null; // the wait after the prompt line
+  let frame = null; // the next typing step
 
   function stopTyping() {
-    clearTimeout(timer);
+    clearTimeout(pause);
+    cancelAnimationFrame(frame);
+  }
+
+  // shows the first `length` characters; the rest stays in place, invisible
+  function showUpTo(length) {
+    typed.textContent = fullText.slice(0, length);
+    untyped.textContent = fullText.slice(length);
   }
 
   function showAll() {
     stopTyping();
-    typed.textContent = fullText;
+    showUpTo(fullText.length);
   }
 
-  function typeUpTo(length) {
-    typed.textContent = fullText.slice(0, length);
-    if (length < fullText.length) {
-      timer = setTimeout(function () { typeUpTo(length + 1); }, TYPING_SPEED_MS);
+  // Types by the clock rather than one character per tick: phones slow down fast timers,
+  // so counting time keeps the speed steady (several characters can appear in one step).
+  function startTyping() {
+    const msPerCharacter = isPhone.matches ? TYPING_SPEED_PHONE_MS : TYPING_SPEED_MS;
+    const start = performance.now();
+
+    function step(now) {
+      const length = Math.min(fullText.length, Math.floor((now - start) / msPerCharacter));
+      showUpTo(length);
+      if (length < fullText.length) frame = requestAnimationFrame(step);
     }
+    frame = requestAnimationFrame(step);
   }
 
   button.addEventListener('click', function () {
     stopTyping();
-    typed.textContent = '';
+    showUpTo(0);
     terminal.showModal();
     if (REDUCE_MOTION) showAll();
-    else timer = setTimeout(function () { typeUpTo(1); }, PROMPT_PAUSE_MS);
+    else pause = setTimeout(startTyping, PROMPT_PAUSE_MS);
   });
 
   terminal.querySelector('.terminal-screen').addEventListener('click', showAll); // click to skip
@@ -371,7 +389,8 @@ function startGlitching() {
   // adds .glitch to one random target for a moment (the look is in style.css), then waits for the next
   function glitchSomething() {
     const targets = document.querySelectorAll(GLITCH_TARGETS);
-    if (targets.length) {
+    const popUpOpen = document.querySelector('dialog[open]'); // nothing glitches behind a pop-up
+    if (targets.length && !popUpOpen) {
       const target = targets[randomBetween(0, targets.length - 1)];
       target.classList.add('glitch');
       setTimeout(function () { target.classList.remove('glitch'); }, GLITCH_LENGTH_MS);

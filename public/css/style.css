@@ -382,13 +382,20 @@ main.home {
 }
 .terminal-prompt { margin: 0 0 14px; opacity: 0.75; }
 .terminal-output { margin: 0; white-space: pre-wrap; }
+/* the text still to come sits there invisibly, so the block is full size from the start
+   and the typed lines appear in place instead of pushing everything up */
+.terminal-untyped { visibility: hidden; }
 
-.terminal-cursor {
-  display: inline-block;
+/* The cursor is an empty marker in the text with the block drawn on top of it, so it takes up
+   no room: the lines wrap exactly like the finished text and the cursor never bobs or hops lines. */
+.terminal-cursor { position: relative; }
+.terminal-cursor::after {
+  content: "";
+  position: absolute;
+  left: 2px;
+  bottom: -0.15em;
   width: 0.6em;
   height: 1.1em;
-  margin-left: 2px;
-  vertical-align: text-bottom;
   background: var(--green);
   animation: cursor-blink 1s steps(1) infinite;
 }
