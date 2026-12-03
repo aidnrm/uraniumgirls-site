@@ -58,6 +58,12 @@ const CLAY_LAYERS = 14;      // header depth: how many stacked copies of the tex
 const PRESS_DELAY_MS = 130;  // lets a button's press animation show before the page changes
 const TYPING_SPEED_MS = 7;   // about us: time per typed character
 const PROMPT_PAUSE_MS = 500; // about us: pause after the prompt line, before typing starts
+const GLITCH_GAP_MS = [3000, 8000]; // glitches: random wait between them, in this range
+const GLITCH_LENGTH_MS = 450;       // glitches: a little longer than the animations in style.css
+const GLITCH_TARGETS = '.button-grid a, .drawing-link, .clay-title, .collage-tile, .contact';
+
+// people who turn motion off get no glitches and no typing (style.css stops the other animations)
+const REDUCE_MOTION = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 
 /* ==========================================================================
@@ -281,18 +287,18 @@ function buildClayTitle() {
   if (!title) return;
 
   const text = title.textContent;
-  const spin = make('span', 'clay-spin');
-  spin.setAttribute('aria-hidden', 'true'); // screen readers get the aria-label instead
+  const swing = make('span', 'clay-swing');
+  swing.setAttribute('aria-hidden', 'true'); // screen readers get the aria-label instead
 
   // back layers first, front face last so it sits on top
   for (let depth = CLAY_LAYERS; depth >= 0; depth--) {
     const layer = make('span', 'clay-layer' + (depth === 0 ? ' front' : ''), { textContent: text });
     layer.style.setProperty('--depth', depth);
-    spin.appendChild(layer);
+    swing.appendChild(layer);
   }
 
   title.setAttribute('aria-label', text);
-  title.replaceChildren(spin);
+  title.replaceChildren(swing);
 }
 
 
@@ -307,7 +313,6 @@ function setUpAboutTerminal() {
   const terminal = document.getElementById('about-terminal');
   const typed = terminal.querySelector('.terminal-typed');
   const fullText = document.getElementById('about-text').textContent;
-  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   let timer = null;
 
   function stopTyping() {
@@ -330,13 +335,39 @@ function setUpAboutTerminal() {
     stopTyping();
     typed.textContent = '';
     terminal.showModal();
-    if (reduceMotion) showAll();
+    if (REDUCE_MOTION) showAll();
     else timer = setTimeout(function () { typeUpTo(1); }, PROMPT_PAUSE_MS);
   });
 
   terminal.querySelector('.terminal-screen').addEventListener('click', showAll); // click to skip
   terminal.addEventListener('close', stopTyping);
   makeClosable(terminal, terminal.querySelector('.dialog-close'));
+}
+
+
+/* ==========================================================================
+   Glitches: every so often a random button, photo or the header glitches
+   ========================================================================== */
+
+function startGlitching() {
+  if (REDUCE_MOTION) return;
+
+  function scheduleNext() {
+    setTimeout(glitchSomething, randomBetween(GLITCH_GAP_MS[0], GLITCH_GAP_MS[1]));
+  }
+
+  // adds .glitch to one random target for a moment (the look is in style.css), then waits for the next
+  function glitchSomething() {
+    const targets = document.querySelectorAll(GLITCH_TARGETS);
+    if (targets.length) {
+      const target = targets[randomBetween(0, targets.length - 1)];
+      target.classList.add('glitch');
+      setTimeout(function () { target.classList.remove('glitch'); }, GLITCH_LENGTH_MS);
+    }
+    scheduleNext();
+  }
+
+  scheduleNext();
 }
 
 
@@ -349,3 +380,4 @@ setUpPressableButtons();
 buildCollage();
 setUpAboutTerminal();
 buildClayTitle();
+startGlitching();
