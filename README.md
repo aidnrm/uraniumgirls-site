@@ -20,7 +20,7 @@ public/
   prints.html     one file per page (sapphie, prints, previous, bike-kill, ...)
   css/style.css   how it looks: colours, sizes, layout, shared by every page
   js/main.js      how it behaves, plus the lists of photos on each gallery page
-  images/         photos, button drawings, prints and garments
+  images/         photos, button drawings, prints, garments and the dirt road background
 .github/workflows/deploy.yml   uploads public/ to Neocities when main changes
 ```
 

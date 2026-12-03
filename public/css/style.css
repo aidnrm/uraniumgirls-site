@@ -17,6 +17,10 @@
   --clay: #e39a73;
   --clay-dark: #8f4a2c;
 
+  --pink: #ff2bd6;
+  --cyan: #00e5ff;
+  --rgb-split: drop-shadow(-2px 0 rgba(255, 43, 214, 0.8)) drop-shadow(2px 0 rgba(0, 229, 255, 0.8));
+
   --press: scale(0.92) translateY(3px);
   --press-speed: 0.08s ease;
 }
@@ -62,6 +66,7 @@ h1 { font-weight: normal; letter-spacing: 1px; margin: 0 0 40px; }
   font-family: "Jokerman", "Papyrus", fantasy;
   color: var(--cream);
   text-align: center;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.85); /* keeps text readable over the photo background */
 }
 
 .page { padding-top: 20px; }
@@ -118,16 +123,16 @@ main.home {
 .button-grid a:nth-child(4) { bottom: var(--corner-button-offset); right: var(--corner-button-offset); }
 
 
-/* clay header: the text stacked in thin layers for depth, slowly spinning (layers built by main.js) */
+/* clay header: the text stacked in thin layers for depth, swinging side to side (layers built by main.js) */
 .clay-title {
   perspective: 900px;
   filter: url(#clay-lumps) drop-shadow(0 10px 8px rgba(0, 0, 0, 0.45));
 }
-.clay-spin {
+.clay-swing {
   position: relative;
   display: inline-block;
   transform-style: preserve-3d;
-  animation: clay-spin 12s linear infinite;
+  animation: clay-swing 3.5s ease-in-out infinite alternate;
 }
 .clay-layer {
   position: absolute;
@@ -145,12 +150,12 @@ main.home {
 }
 .clay-filter { position: absolute; width: 0; height: 0; }
 
-@keyframes clay-spin {
-  from { transform: rotateY(0deg); }
-  to   { transform: rotateY(360deg); }
+@keyframes clay-swing {
+  from { transform: rotateY(-38deg); }
+  to   { transform: rotateY(38deg); }
 }
 @media (prefers-reduced-motion: reduce) {
-  .clay-spin { animation: none; transform: rotateY(-18deg); }
+  .clay-swing { animation: none; transform: rotateY(-18deg); }
 }
 
 
@@ -166,14 +171,14 @@ main.home {
 }
 .pressed img { transform: var(--press); }
 
-/* hover: grow a little, glow green and wiggle like a drawing that won't sit still.
+/* hover: grow a little, glow green with a pink/blue split and twitch like a drawing that won't sit still.
    Uses scale/rotate (not transform), so it stacks with the press effect above. */
 @media (hover: hover) {
   .button-grid a:hover img,
   .drawing-link:hover img {
     scale: 1.08;
-    filter: drop-shadow(0 0 6px rgba(38, 255, 46, 0.7));
-    animation: wiggle 0.6s ease-in-out infinite alternate;
+    filter: var(--rgb-split) drop-shadow(0 0 6px rgba(38, 255, 46, 0.7));
+    animation: wiggle 0.45s steps(3) infinite alternate;
   }
 }
 /* keyboard users get the same lift and glow */
@@ -345,6 +350,67 @@ main.home {
   overflow: hidden;
   clip-path: inset(50%);
   white-space: nowrap;
+}
+
+
+/* ---------- glitches and grime: flickering side bars, glitching buttons, film grain ---------- */
+
+/* the side bars buzz like old fluorescent tubes now and then, each on its own rhythm */
+.side-bar       { animation: tube-flicker 19s linear infinite; }
+.side-bar.right { animation-duration: 31s; animation-delay: -12s; }
+@keyframes tube-flicker {
+  0%, 88%, 100% { opacity: 1; }
+  88.2% { opacity: 0.2; box-shadow: none; }
+  88.5% { opacity: 1; }
+  89%   { opacity: 0.4; box-shadow: none; }
+  89.3% { opacity: 1; }
+}
+
+/* the dirt road behind everything, darkened so the drawings and text stay readable.
+   A fixed layer rather than background-attachment: fixed, which phones ignore. */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  background:
+    linear-gradient(rgba(46, 28, 16, 0.5), rgba(46, 28, 16, 0.78)),
+    url("../images/background.jpg?v=1") center 70% / cover;
+}
+
+/* film grain over everything */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.5 0 0 0 0 0.4 0 0 0 0 0.3 0 0 0 0.18 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
+}
+
+/* a glitch: jumps sideways, tears into slices and splits pink and blue (.glitch added by main.js) */
+.button-grid a.glitch img,
+.drawing-link.glitch img,
+.collage-tile.glitch img,
+.contact.glitch img { animation: glitch 0.35s steps(1); }
+@keyframes glitch {
+  0%   { translate: -5px 1px; clip-path: inset(12% 0 50% 0); filter: drop-shadow(-3px 0 var(--pink)) drop-shadow(3px 0 var(--cyan)); }
+  20%  { translate: 6px -2px; clip-path: inset(58% 0 4% 0); }
+  40%  { translate: -2px 0;   clip-path: none; opacity: 0.6; filter: drop-shadow(3px 0 var(--pink)) drop-shadow(-3px 0 var(--cyan)); }
+  60%  { translate: 3px 2px;  clip-path: inset(30% 0 32% 0); opacity: 1; }
+  80%, 100% { translate: 0; clip-path: none; filter: none; }
+}
+
+.clay-title.glitch { animation: title-glitch 0.4s steps(1); }
+@keyframes title-glitch {
+  0%   { transform: translateX(-6px) skewX(12deg); filter: url(#clay-lumps) hue-rotate(80deg) drop-shadow(-4px 0 var(--pink)) drop-shadow(4px 0 var(--cyan)); }
+  30%  { transform: translateX(5px) skewX(-8deg); }
+  55%  { transform: none; filter: url(#clay-lumps) hue-rotate(200deg) drop-shadow(4px 0 var(--pink)); }
+  80%, 100% { transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .side-bar { animation: none; }
 }
 
 
