@@ -122,26 +122,38 @@ function redirectOldLinks() {
 
 
 /* ==========================================================================
-   Drawn buttons: swap to the pressed drawing and shrink while held
+   Drawn buttons: green on hover, green and shrunk while held
    ========================================================================== */
 
-function setUpPressableButtons() {
+function setUpDrawnButtons() {
   document.querySelectorAll('.button-grid a, .drawing-link').forEach(function (button) {
     const img = button.querySelector('img');
     const normalSrc = img.getAttribute('src');
-    const pressedSrc = img.dataset.pressed;
+    const greenSrc = img.dataset.green;
+    let hovered = false;
+    let held = false;
 
-    new Image().src = pressedSrc; // preload so the swap is instant
+    new Image().src = greenSrc; // preload so the swap is instant
 
-    function setPressed(pressed) {
-      button.classList.toggle('pressed', pressed);
-      img.src = pressed ? pressedSrc : normalSrc;
+    function update() {
+      button.classList.toggle('pressed', held);
+      img.src = hovered || held ? greenSrc : normalSrc;
     }
 
-    button.addEventListener('pointerdown', function () { setPressed(true); });
-    ['pointerup', 'pointerleave', 'pointercancel'].forEach(function (type) {
-      button.addEventListener(type, function () { setPressed(false); });
+    // hover only counts for a mouse: on a phone, a tap would leave the button stuck green
+    button.addEventListener('pointerenter', function (event) {
+      hovered = event.pointerType === 'mouse';
+      update();
     });
+    button.addEventListener('pointerleave', function () { hovered = held = false; update(); });
+    button.addEventListener('pointerdown', function () { held = true; update(); });
+    ['pointerup', 'pointercancel'].forEach(function (type) {
+      button.addEventListener(type, function () { held = false; update(); });
+    });
+
+    // keyboard users see it green while it's focused
+    button.addEventListener('focus', function () { hovered = button.matches(':focus-visible'); update(); });
+    button.addEventListener('blur', function () { hovered = false; update(); });
 
     // links wait for the press animation; plain buttons (about us) act straight away
     if (button.href) {
@@ -376,7 +388,7 @@ function startGlitching() {
    ========================================================================== */
 
 redirectOldLinks();
-setUpPressableButtons();
+setUpDrawnButtons();
 buildCollage();
 setUpAboutTerminal();
 buildClayTitle();

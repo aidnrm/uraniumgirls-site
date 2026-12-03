@@ -7,8 +7,8 @@
   <link rel="icon" href="favicon.ico" sizes="any">
   <link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
-  <link rel="stylesheet" href="css/style.css?v=19">
-  <script src="js/main.js?v=18" defer></script>
+  <link rel="stylesheet" href="css/style.css?v=20">
+  <script src="js/main.js?v=19" defer></script>
 </head>
 <body>
 
@@ -30,24 +30,21 @@
     <div class="hero-frame">
       <img class="hero" src="images/hero.jpg?v=1" alt="Sapphie the dinosaur puppet held aloft in front of the New York Public Library during Dyke March">
 
-      <!-- corner buttons: data-pressed is the drawing shown while a button is held -->
+      <!-- corner buttons: data-green is the green drawing shown on hover and while held -->
       <nav class="button-grid">
-        <a href="sapphie.html" class="fx-stomp"><img src="images/buttons/sapphie.png?v=2" data-pressed="images/buttons/sapphie-pressed.png?v=2" alt="Sapphie"></a>
-        <a href="prints.html" class="fx-misprint"><img src="images/buttons/sapphie-prints.png?v=1" data-pressed="images/buttons/sapphie-prints-pressed.png?v=1" alt="Sapphie prints"></a>
-        <a href="previous.html" class="fx-rewind"><img src="images/buttons/previous-projects.png?v=1" data-pressed="images/buttons/previous-projects-pressed.png?v=1" alt="Previous projects"></a>
-        <a href="upcoming.html" class="fx-neon"><img src="images/buttons/question-mark.png?v=3" data-pressed="images/buttons/question-mark-pressed.png?v=3" alt="Upcoming events and projects"></a>
+        <a href="sapphie.html" class="fx-stomp"><img src="images/buttons/sapphie.png?v=2" data-green="images/buttons/sapphie-pressed.png?v=2" alt="Sapphie"></a>
+        <a href="prints.html" class="fx-misprint"><img src="images/buttons/sapphie-prints.png?v=1" data-green="images/buttons/sapphie-prints-pressed.png?v=1" alt="Sapphie prints"></a>
+        <a href="previous.html" class="fx-rewind"><img src="images/buttons/previous-projects.png?v=1" data-green="images/buttons/previous-projects-pressed.png?v=1" alt="Previous projects"></a>
+        <a href="upcoming.html" class="fx-neon"><img src="images/buttons/question-mark.png?v=3" data-green="images/buttons/question-mark-pressed.png?v=3" alt="Upcoming events and projects"></a>
       </nav>
     </div>
 
-    <button type="button" class="drawing-link about-button fx-clatter" id="about-button"><img src="images/buttons/about-us.png?v=2" data-pressed="images/buttons/about-us-pressed.png?v=2" alt="About us"></button>
+    <button type="button" class="drawing-link about-button fx-clatter" id="about-button"><img src="images/buttons/about-us.png?v=2" data-green="images/buttons/about-us-pressed.png?v=2" alt="About us"></button>
 
-    <!-- about us: opens as a terminal window and types the text out (main.js) -->
-    <dialog id="about-terminal" class="dialog terminal" aria-labelledby="terminal-title">
-      <div class="terminal-bar">
-        <span id="terminal-title">about_us.txt</span>
-        <button type="button" class="dialog-close" aria-label="close">&times;</button>
-      </div>
-      <div class="terminal-screen">
+    <!-- about us: dims the page and types the text out like a command line (main.js) -->
+    <dialog id="about-terminal" class="dialog terminal" aria-label="About us">
+      <button type="button" class="dialog-close" aria-label="close">&times;</button>
+      <div class="terminal-screen" tabindex="-1" autofocus> <!-- focus starts on the text, not the close button -->
         <p class="terminal-prompt">girls@uranium:~$ cat about_us.txt</p>
         <!-- the real text, read by screen readers and used as the script's source -->
         <p class="visually-hidden" id="about-text">Uranium Girls started as a group of peers frustrated by the distance too often felt between one another in higher education and art institutions. Inclusion is the foundation of how we collaborate. We&rsquo;re a volunteer run collective born out of the Cooper Union and rooted in a wider community of artists, activists and neighbors.</p>
