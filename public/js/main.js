@@ -59,7 +59,7 @@ const PRESS_DELAY_MS = 130;  // lets a button's press animation show before the 
 const TYPING_SPEED_MS = 7;   // about us: time per typed character
 const PROMPT_PAUSE_MS = 500; // about us: pause after the prompt line, before typing starts
 const GLITCH_GAP_MS = [3000, 8000]; // glitches: random wait between them, in this range
-const GLITCH_LENGTH_MS = 450;       // glitches: a little longer than the animations in style.css
+const GLITCH_LENGTH_MS = 1300;      // glitches: a little longer than the longest one in style.css
 const GLITCH_TARGETS = '.button-grid a, .drawing-link, .clay-title, .collage-tile, .contact';
 
 // people who turn motion off get no glitches and no typing (style.css stops the other animations)
